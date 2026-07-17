@@ -1,0 +1,85 @@
+<h1>{{ store.name }}</h1>
+
+<img [src]="store.logo" width="150" alt="Store Logo">
+
+<hr>
+
+<label>Client Name:</label>
+
+<input
+  type="text"
+  [(ngModel)]="clientName">
+
+<button (click)="togglePurchase()">
+  Purchase
+</button>
+
+@if (isPurchased) {
+  <h3>{{ clientName }} Entered</h3>
+}
+
+@if (!isPurchased) {
+  <h3>Please Enter Your Name</h3>
+}
+
+<hr>
+
+<label>Select Category:</label>
+
+<select [(ngModel)]="selectedCategory">
+
+  @for (category of categoryList; track category.id) {
+
+    <option [ngValue]="category.id">
+  {{ category.name }}
+</option>
+
+  }
+
+</select>
+
+<hr>
+
+@for (product of filteredProducts; track product.id) {
+
+<div
+  style="border:1px solid #ccc; padding:15px; margin:15px; width:250px; display:inline-block; vertical-align:top;">
+
+  <img [src]="product.img" width="200" alt="{{ product.name }}">
+
+  <h3>{{ product.name }}</h3>
+
+  <p>Price: {{ product.price }}</p>
+
+  <p>Quantity: {{ product.quantity }}</p>
+
+  @switch (product.quantity) {
+
+    @case (0) {
+      <p style="color:red;">Out Of Stock</p>
+    }
+
+    @case (1) {
+      <p style="color:orange;">Last One Item</p>
+    }
+
+    @case (2) {
+      <p style="color:blue;">Last Two Items</p>
+    }
+
+    @default {
+      <p style="color:green;">In Stock</p>
+    }
+
+  }
+
+  <button
+    (click)="buy(product)"
+    [disabled]="product.quantity === 0">
+    Buy
+  </button>
+
+</div>
+
+}
+

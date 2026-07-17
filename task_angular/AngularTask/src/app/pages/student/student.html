@@ -1,0 +1,35 @@
+<h2>{{ title }}</h2>
+
+<p>Today: {{ today | date:'fullDate' }}</p>
+
+<p>Fees: {{ fees | currency:'USD' }}</p>
+
+<p>{{ title | uppercase }}</p>
+
+<hr>
+
+<input
+  type="text"
+  placeholder="Enter Student Name"
+  [(ngModel)]="studentName">
+
+<button (click)="toggle()">
+  Show Name
+</button>
+
+@if(isVisible){
+
+<h3>{{ studentName }}</h3>
+
+}
+
+<hr>
+
+@for (student of students; track student.id) {
+
+ <app-student-card
+  [student]="student"
+  (deleteStudent)="deleteStudent($event)">
+</app-student-card>
+
+}
